@@ -24,8 +24,8 @@ jobs:
       - name: Scarica il sito statico
         run: |
           mkdir -p _site
-          curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -e "https://qu.ax/QUZ6u" "https://qu.ax/x/QUZ6u.zip" -o site.zip
-          echo "4ebad5b40d92caffdc941a1690bc2f9f1ae8248950d8b722171c35f279b72206  site.zip" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -e "https://qu.ax/u3vrg" "https://qu.ax/x/u3vrg.zip" -o site.zip
+          echo "13bb927a3166e7b197d335241598c4a52da636b0211de699054432ea55d68943  site.zip" | sha256sum -c -
           unzip -q site.zip -d _site
           test -f _site/index.html
           test -f _site/tv/index.html
