@@ -1,0 +1,41 @@
+name: Pubblica Flycy Party su GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Scarica il sito statico
+        run: |
+          mkdir -p _site
+          curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors "https://filebin.net/flycyparty1797300310/flycy-party-statico.zip" -o site.zip
+          echo "4e3f32d0c093dd96c8f1f9fb0a492cb480288ca6b7f69557aae9247a572d2c26  site.zip" | sha256sum -c -
+          unzip -q site.zip -d _site
+          test -f _site/index.html
+          test -f _site/tv/index.html
+          test -f _site/controller/index.html
+      - name: Prepara Pages
+        uses: actions/configure-pages@v5
+      - name: Carica il sito
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4
