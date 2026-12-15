@@ -24,8 +24,8 @@ jobs:
       - name: Scarica il sito statico
         run: |
           mkdir -p _site
-          curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors "https://filebin.net/flycyparty1797301222/flycy-party-statico.zip" -o site.zip
-          echo "9d3eb57dbb33c3f90f4f947a5a1cf2c0961ba0f83fdad003d698c946cce7519e  site.zip" | sha256sum -c -
+          curl -fsSL --retry 5 --retry-delay 6 --retry-all-errors -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" -e "https://qu.ax/mRNLV" "https://qu.ax/x/mRNLV.zip" -o site.zip
+          echo "a56281e897f23a74d5887005c07ca6588c244f274daad8cf29f3b55c4a2062bc  site.zip" | sha256sum -c -
           unzip -q site.zip -d _site
           test -f _site/index.html
           test -f _site/tv/index.html
